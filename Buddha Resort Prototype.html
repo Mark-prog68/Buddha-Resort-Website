@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Buddha Resort — Relax. Stay. Experience.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ================================================================
+   DESIGN SYSTEM
+   Primary:   White  (#FFFFFF / #FAFAF7) — backgrounds
+   Gold:      (#C9A84C) — headings, badges, prices, elegance
+   Green:     (#4A7C59) — accents ONLY: hover, icons, dividers, buttons
+   Dark:      (#1A1A18) — text, footer
+================================================================ */
+:root {
+  /* Gold palette */
+  --gold:       #C9A84C;
+  --gold-l:     #E2C47A;
+  --gold-p:     #F8F1E0;   /* very pale gold tint */
+  --gold-d:     #A8872E;
+  /* Green palette — accent only */
+  --green:      #4A7C59;
+  --green-l:    #6FAB82;
+  --green-p:    #F0F6F2;   /* very pale green tint — section bg */
+  --green-mid:  #EAF4ED;   /* slightly deeper pale green */
+  /* Neutrals */
+  --white:      #FFFFFF;
+  --off:        #FAFAF8;
+  --cream:      #F7F3EC;   /* warm cream — cards bg */
+  --dark:       #1A1A18;
+  --text:       #3A3A35;
+  --muted:      #757570;
+  /* Borders */
+  --b-gold:     rgba(201,168,76,.18);
+  --b-green:    rgba(74,124,89,.15);
+  /* Shadows */
+  --sh:         0 6px 36px rgba(0,0,0,.07);
+  --sh-gold:    0 8px 28px rgba(201,168,76,.2);
+  --sh-green:   0 8px 28px rgba(74,124,89,.15);
+}
+
+/* ================================================================
+   RESET & BASE
+================================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;width:100%;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button,input,select,textarea{font-family:inherit;outline:none;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;}
+p{line-height:1.88;font-weight:300;}
+
+/* ================================================================
+   UTILITIES
+================================================================ */
+.container{max-width:1200px;margin:0 auto;padding:0 44px;}
+.text-c{text-align:center;}
+
+/* Section labels — green accent */
+.sec-tag{
+  font-size:10.5px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.sec-tag.c{justify-content:center;}
+.sec-tag::before,.sec-tag::after{
+  content:'';display:block;width:22px;height:1px;background:var(--green);opacity:.5;
+}
+.sec-tag.no-line::before,.sec-tag.no-line::after{display:none;}
+
+/* Titles — gold italic accent */
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,4vw,54px);font-weight:400;color:var(--dark);margin-bottom:14px;
+}
+.sec-title em{font-style:italic;color:var(--gold);}
+
+/* Section divider — green accent line under headings */
+.divider{
+  width:40px;height:2px;
+  background:linear-gradient(to right,var(--green),var(--green-l));
+  margin:14px 0 22px;
+}
+.divider.c{margin:14px auto 22px;}
+.divider.gold-div{background:linear-gradient(to right,var(--gold),var(--gold-l));}
+
+.sub{font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;max-width:560px;}
+.sub.c{margin:0 auto;}
+
+/* ================================================================
+   BUTTONS
+   Gold = primary luxury CTA
+   Green = booking / action / nature CTA
+================================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Jost',sans-serif;font-weight:500;font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:none;
+  transition:all .32s ease;
+}
+/* Gold primary */
+.btn-gold{background:var(--gold);color:#fff;padding:14px 36px;}
+.btn-gold:hover{background:var(--gold-d);transform:translateY(-2px);box-shadow:var(--sh-gold);}
+/* Green — booking, CTA actions */
+.btn-green{background:var(--green);color:#fff;padding:14px 36px;}
+.btn-green:hover{background:#3a6347;transform:translateY(-2px);box-shadow:var(--sh-green);}
+/* Outline gold */
+.btn-o-gold{background:transparent;color:var(--gold);padding:12px 26px;border:1.5px solid var(--gold);}
+.btn-o-gold:hover{background:var(--gold);color:#fff;box-shadow:var(--sh-gold);}
+/* Outline green */
+.btn-o-green{background:transparent;color:var(--green);padding:12px 26px;border:1.5px solid var(--green);}
+.btn-o-green:hover{background:var(--green);color:#fff;}
+/* Outline dark */
+.btn-o-dark{background:transparent;color:var(--dark);padding:12px 26px;border:1.5px solid rgba(26,26,24,.22);}
+.btn-o-dark:hover{background:var(--dark);color:#fff;}
+/* Sizes */
+.btn-sm{padding:8px 18px!important;font-size:10.5px!important;}
+.btn-w{width:100%;justify-content:center;}
+
+/* ================================================================
+   SCROLL REVEAL
+================================================================ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .72s ease,transform .72s ease;}
+.rv.vi{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}
+
+/* ================================================================
+   PAGE SYSTEM
+================================================================ */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;transition:all .4s;
+}
+#nav.tr{background:transparent;}
+#nav.sc{
+  background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+  box-shadow:0 1px 20px rgba(0,0,0,.06);height:62px;
+}
+/* Logo */
+.nav-logo{display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+.nav-logo-n{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;transition:color .4s;}
+.nav-logo-t{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-l);transition:color .4s;}
+#nav.sc .nav-logo-n{color:var(--dark);}
+#nav.sc .nav-logo-t{color:var(--gold);}
+/* Links */
+.nav-links{display:flex;gap:26px;}
+.nav-links a{
+  font-size:12px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);transition:color .3s;position:relative;padding-bottom:4px;
+}
+/* Green underline on hover — green accent */
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1.5px;background:var(--green-l);transition:width .3s;
+}
+.nav-links a:hover{color:rgba(255,255,255,1);}
+.nav-links a:hover::after{width:100%;}
+#nav.sc .nav-links a{color:var(--text);}
+#nav.sc .nav-links a:hover{color:var(--green);}
+#nav.sc .nav-links a::after{background:var(--green);}
+/* Right side */
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-portal-btn{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);background:transparent;border:1px solid rgba(255,255,255,.18);
+  padding:7px 14px;cursor:pointer;transition:all .3s;
+}
+.nav-portal-btn:hover{border-color:var(--green-l);color:var(--green-l);}
+#nav.sc .nav-portal-btn{color:var(--muted);border-color:var(--b-green);}
+#nav.sc .nav-portal-btn:hover{border-color:var(--green);color:var(--green);}
+
+/* ================================================================
+   HERO
+================================================================ */
+#hero{
+  position:relative;height:100vh;min-height:680px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.36) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.52) 100%),
+    url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1800&q=80')center/cover no-repeat;
+  transform:scale(1.04);transition:transform 8s ease;
+}
+#hero.ld .hero-bg{transform:scale(1);}
+.hero-c{position:relative;z-index:2;text-align:center;padding:0 20px;}
+.hero-script{font-family:'Great Vibes',cursive;font-size:clamp(34px,5vw,66px);color:var(--gold-l);display:block;margin-bottom:2px;opacity:0;transform:translateY(18px);animation:fu .9s ease .2s both;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(50px,9vw,106px);font-weight:400;color:#fff;letter-spacing:.1em;text-transform:uppercase;line-height:.92;margin-bottom:16px;opacity:0;animation:fu .9s ease .44s both;}
+.hero-line{width:1px;height:30px;background:rgba(255,255,255,.32);margin:0 auto 18px;opacity:0;animation:fu .9s ease .64s both;}
+.hero-tag{font-size:13px;font-weight:300;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:40px;opacity:0;animation:fu .9s ease .7s both;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fu .9s ease .9s both;}
+.hero-ghost{
+  font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:#fff;background:transparent;padding:14px 32px;
+  border:1.5px solid rgba(255,255,255,.42);cursor:pointer;transition:all .3s;
+}
+/* Green tint hover on ghost — subtle nature accent */
+.hero-ghost:hover{background:rgba(74,124,89,.18);border-color:rgba(255,255,255,.7);}
+.hero-scroll{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,.42);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  cursor:pointer;animation:bounce 2.5s ease infinite;
+}
+.hero-scroll-l{width:1px;height:34px;background:linear-gradient(to bottom,rgba(255,255,255,.42),transparent);}
+@keyframes fu{to{opacity:1;transform:none;}}
+@keyframes bounce{0%,100%{transform:translateX(-50%);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ================================================================
+   QUICK BOOK BAR
+   White bg, gold labels, green Check Availability button
+================================================================ */
+#qbar{background:#fff;box-shadow:0 4px 32px rgba(0,0,0,.09);position:relative;z-index:10;}
+.qbar-inner{display:flex;align-items:stretch;border:1px solid var(--b-gold);}
+.qb{flex:1;padding:20px 24px;border-right:1px solid var(--b-gold);display:flex;flex-direction:column;gap:4px;}
+.qb:last-of-type{border-right:none;}
+.qb-l{font-size:9px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
+.qb-i{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--dark);background:transparent;border:none;padding:0;width:100%;}
+/* Green booking button */
+.qb-btn{
+  background:var(--green);color:#fff;border:none;padding:0 38px;
+  font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;cursor:pointer;transition:background .3s;
+  white-space:nowrap;display:flex;align-items:center;gap:8px;
+}
+.qb-btn:hover{background:#3a6347;}
+
+/* ================================================================
+   ABOUT
+================================================================ */
+#about{padding:100px 0;background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-imgs{position:relative;}
+.ai-main{width:80%;height:460px;object-fit:cover;}
+.ai-sec{width:55%;height:210px;object-fit:cover;position:absolute;bottom:-28px;right:0;border:6px solid #fff;box-shadow:var(--sh);}
+/* Gold badge */
+.ai-badge{position:absolute;top:30px;right:14%;background:var(--gold);color:#fff;padding:18px 22px;text-align:center;}
+.ai-badge-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;line-height:1;display:block;}
+.ai-badge-t{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:300;display:block;margin-top:2px;}
+/* About features — green icons */
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0;}
+.af{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.03em;}
+.af i{color:var(--green);width:17px;font-size:13px;}  /* ← green icons */
+
+/* Gallery strip */
+#gstrip{display:grid;grid-template-columns:repeat(5,1fr);height:310px;}
+.gs-item{overflow:hidden;}
+.gs-item img{height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:brightness(.83);}
+.gs-item:hover img{transform:scale(1.07);filter:brightness(.96);}
+
+/* ================================================================
+   ROOMS
+   Pale green background for this section — subtle nature feel
+================================================================ */
+#rooms-sec{padding:100px 0;background:var(--green-p);}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px;}
+.room-card{
+  background:#fff;overflow:hidden;box-shadow:var(--sh);
+  transition:transform .4s,box-shadow .4s;cursor:pointer;
+  border-bottom:3px solid transparent;
+}
+/* Green accent border on hover */
+.room-card:hover{
+  transform:translateY(-7px);
+  box-shadow:0 18px 52px rgba(0,0,0,.11);
+  border-bottom-color:var(--green);
+}
+.rc-img{position:relative;overflow:hidden;height:218px;}
+.rc-img img{height:100%;object-fit:cover;transition:transform .6s;}
+.room-card:hover .rc-img img{transform:scale(1.06);}
+/* Gold badge */
+.rc-badge{position:absolute;top:14px;left:0;background:var(--gold);color:#fff;font-size:10px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;padding:5px 13px;}
+.rc-body{padding:26px;}
+.rc-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--dark);margin-bottom:4px;}
+/* Gold price */
+.rc-price{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--muted);margin-bottom:12px;}
+.rc-price strong{font-size:24px;color:var(--gold);font-weight:500;}
+.rc-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.rc-ams{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.rc-am{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);}
+/* Green amenity icons */
+.rc-am i{color:var(--green);font-size:11px;}
+
+/* ================================================================
+   AMENITIES — dark bg, gold icons + green hover bar
+================================================================ */
+#amen{padding:100px 0;background:var(--dark);}
+.amen-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin-top:0;}
+.amen-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055);
+  padding:38px 16px;text-align:center;transition:all .4s;position:relative;overflow:hidden;
+}
+/* Green bottom accent on hover */
+.amen-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--green-l);transform:scaleX(0);transition:transform .4s;
+}
+.amen-card:hover{background:rgba(255,255,255,.055);transform:translateY(-4px);}
+.amen-card:hover::after{transform:scaleX(1);}
+/* Gold icons — elegance */
+.amen-icon{font-size:32px;color:var(--gold);margin-bottom:13px;display:block;}
+.amen-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:#fff;margin-bottom:6px;}
+.amen-desc{font-size:11.5px;color:rgba(255,255,255,.36);line-height:1.6;}
+
+/* ================================================================
+   TESTIMONIALS — cream bg, gold accents
+================================================================ */
+#testi{padding:100px 0;background:var(--cream);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;}
+.tc{background:#fff;padding:32px;border-bottom:2px solid transparent;transition:all .35s;border-left:3px solid transparent;}
+/* Green left border on hover */
+.tc:hover{border-bottom-color:var(--gold);border-left-color:var(--green);box-shadow:var(--sh);}
+.tc-q{font-family:'Cormorant Garamond',serif;font-size:56px;color:var(--gold-l);line-height:.5;margin-bottom:13px;display:block;}
+.tc-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--text);line-height:1.8;margin-bottom:20px;}
+/* Gold stars */
+.tc-stars{color:var(--gold);font-size:12px;margin-bottom:13px;letter-spacing:2px;}
+.tc-auth{display:flex;align-items:center;gap:11px;}
+.tc-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-l);}
+.tc-name{font-size:14px;font-weight:500;color:var(--dark);}
+.tc-from{font-size:12px;color:var(--muted);}
+
+/* ================================================================
+   CONTACT — pale green section bg
+================================================================ */
+#contact-sec{padding:100px 0;background:var(--green-p);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:58px;}
+.cc-items{display:flex;flex-direction:column;gap:18px;margin-top:18px;}
+.cc-item{
+  background:#fff;padding:20px 22px;display:flex;gap:13px;align-items:flex-start;
+  border-left:3px solid var(--green);transition:box-shadow .3s;  /* ← green left border */
+}
+.cc-item:hover{box-shadow:var(--sh);}
+/* Green icon container */
+.cc-icon{width:36px;height:36px;background:var(--green-mid);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:14px;flex-shrink:0;}
+.cc-lbl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:3px;font-weight:500;}
+.cc-val{font-size:15px;color:var(--dark);}
+.map-wrap{height:330px;border:1px solid var(--b-green);overflow:hidden;margin-top:22px;}
+.map-wrap iframe{width:100%;height:100%;border:none;}
+.cf{background:#fff;padding:38px;box-shadow:var(--sh);}
+
+/* ================================================================
+   FORMS (shared)
+================================================================ */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.fl{font-size:9.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);}
+.fc{
+  background:var(--off);border:1px solid rgba(0,0,0,.07);
+  border-bottom:1.5px solid rgba(201,168,76,.28);
+  padding:11px 13px;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--dark);
+  transition:border-color .3s,background .3s;width:100%;
+}
+/* Green focus ring — green accent */
+.fc:focus{border-bottom-color:var(--green);background:#fff;outline:none;}
+.fc::placeholder{color:rgba(0,0,0,.26);font-family:'Jost',sans-serif;font-size:13px;}
+textarea.fc{min-height:110px;resize:vertical;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:17px;}
+
+/* ================================================================
+   FOOTER
+================================================================ */
+footer{background:var(--dark);padding:66px 0 0;}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:42px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.07);}
+.ft-logo-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;}
+/* Gold tagline */
+.ft-logo-t{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:block;margin:2px 0 15px;}
+.ft-p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.8;margin-bottom:20px;}
+.ft-soc{display:flex;gap:8px;}
+.soc{width:33px;height:33px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:13px;transition:all .3s;}
+/* Green hover on social icons */
+.soc:hover{border-color:var(--green-l);color:var(--green-l);}
+.ft-ct{font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.ft-links{display:flex;flex-direction:column;gap:10px;}
+.ft-links a{font-size:13px;color:rgba(255,255,255,.38);transition:color .3s;}
+/* Green hover on footer links */
+.ft-links a:hover{color:var(--green-l);}
+.ft-cis{display:flex;flex-direction:column;gap:11px;}
+.ft-ci{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,.38);}
+/* Green icons in footer */
+.ft-ci i{color:var(--green-l);width:14px;margin-top:2px;}
+.ft-bot{padding:19px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ft-copy{font-size:12px;color:rgba(255,255,255,.2);}
+.ft-blinks{display:flex;gap:22px;}
+.ft-blinks a{font-size:12px;color:rgba(255,255,255,.2);transition:color .3s;}
+.ft-blinks a:hover{color:var(--gold);}
+
+/* ================================================================
+   BOOKING PAGE
+================================================================ */
+#booking-page{padding-top:82px;min-height:100vh;background:var(--off);}
+.bp-hero{
+  height:200px;
+  background:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.56)),url('https://images.unsplash.com/photo-1596436889106-be35e843f974?w=1200&q=80')center/cover;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.bp-hero h1{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:400;color:#fff;letter-spacing:.07em;}
+.bp-hero p{font-size:12px;letter-spacing:.32em;color:rgba(255,255,255,.6);text-transform:uppercase;margin-top:7px;}
+.bp-body{max-width:1100px;margin:0 auto;padding:56px 40px;}
+.bp-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:46px;align-items:start;}
+/* Room summary */
+.bp-room-card{background:#fff;box-shadow:var(--sh);overflow:hidden;margin-bottom:24px;border-top:3px solid var(--gold);}
+.bp-room-img{height:195px;object-fit:cover;}
+.bp-room-info{padding:22px;}
+.bp-room-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--dark);}
+.bp-room-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin:5px 0 11px;}
+.bp-feats{display:flex;flex-wrap:wrap;gap:10px;}
+.bp-rf{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);}
+/* Green check icons */
+.bp-rf i{color:var(--green);font-size:10px;}
+/* Price breakdown */
+.price-box{background:#fff;padding:26px;box-shadow:var(--sh);border-top:2px solid var(--green);}  /* ← green top */
+.pb-ttl{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--dark);margin-bottom:14px;}
+.pb-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text);padding:8px 0;border-bottom:1px solid rgba(0,0,0,.04);}
+.pb-row:last-child{border-bottom:none;font-size:15px;font-weight:600;color:var(--dark);padding-top:12px;}
+/* Form card */
+.form-card{background:#fff;padding:38px;box-shadow:var(--sh);}
+.form-card-title{font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--dark);margin-bottom:5px;}
+.form-card-sub{font-size:13px;color:var(--muted);margin-bottom:26px;}
+/* Payment options */
+.pay-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px;}
+.pay-opt{border:1.5px solid var(--b-gold);padding:13px 10px;text-align:center;cursor:pointer;transition:all .3s;position:relative;}
+/* Green selected state */
+.pay-opt.sel{border-color:var(--green);background:var(--green-mid);}
+.pay-opt-icon{font-size:21px;color:var(--muted);margin-bottom:5px;display:block;transition:color .3s;}
+.pay-opt.sel .pay-opt-icon{color:var(--green);}
+.pay-opt-name{font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .3s;}
+.pay-opt.sel .pay-opt-name{color:var(--green);}
+.pay-opt:hover{border-color:var(--green-l);}
+/* Card detail fields */
+.card-det{background:var(--green-p);border:1px solid var(--b-green);padding:18px;margin-bottom:19px;display:none;}
+.card-det.show{display:block;}
+/* Notice bar */
+.booking-notice{
+  background:var(--green-p);border-left:3px solid var(--green);
+  padding:14px 18px;margin-top:16px;
+  font-size:12.5px;color:var(--text);line-height:1.7;
+}
+.booking-notice i{color:var(--green);margin-right:6px;}
+
+/* ================================================================
+   TOAST
+================================================================ */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--dark);color:#fff;padding:14px 24px;
+  display:flex;align-items:center;gap:11px;z-index:2000;
+  opacity:0;transition:all .45s cubic-bezier(.175,.885,.32,1.275);
+  min-width:290px;box-shadow:var(--sh);
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast-ic{color:var(--green);font-size:17px;}
+.toast-t{font-size:13px;font-weight:300;}
+.toast-t strong{display:block;font-weight:500;margin-bottom:1px;}
+
+/* ================================================================
+   AI CHATBOT
+================================================================ */
+#chat-fab{
+  position:fixed;bottom:30px;right:30px;z-index:800;
+  width:56px;height:56px;
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-l) 100%);
+  border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(74,124,89,.38);transition:transform .3s,box-shadow .3s;
+}
+#chat-fab:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(74,124,89,.48);}
+#chat-fab i{color:#fff;font-size:21px;}
+.chat-badge{
+  position:absolute;top:1px;right:1px;width:13px;height:13px;
+  background:var(--gold);border-radius:50%;border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;font-weight:700;
+}
+#chat-window{
+  position:fixed;bottom:100px;right:30px;z-index:800;width:350px;background:#fff;
+  box-shadow:0 14px 54px rgba(0,0,0,.14);display:none;flex-direction:column;max-height:510px;
+}
+#chat-window.open{display:flex;}
+.cw-header{
+  background:var(--dark);padding:16px 18px;
+  display:flex;align-items:center;gap:11px;
+  border-bottom:2px solid var(--green);  /* ← green accent */
+}
+.cw-avatar{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--green),var(--green-l));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;
+}
+.cw-name{font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;line-height:1;}
+.cw-status{font-size:10.5px;color:rgba(255,255,255,.44);letter-spacing:.04em;}
+.cw-close{margin-left:auto;background:transparent;border:none;color:rgba(255,255,255,.44);font-size:17px;cursor:pointer;transition:color .2s;padding:4px;}
+.cw-close:hover{color:var(--green-l);}
+.cw-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;}
+.msg{max-width:83%;display:flex;flex-direction:column;gap:3px;}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bubble{padding:10px 14px;font-size:13px;line-height:1.6;}
+.msg.bot .msg-bubble{background:var(--green-p);color:var(--text);border-radius:0 10px 10px 0;}
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--green),#3a6347);color:#fff;border-radius:10px 0 0 10px;}
+.msg-time{font-size:10px;color:var(--muted);}
+.msg.user .msg-time{text-align:right;}
+.cw-typing{align-self:flex-start;padding:10px 13px;background:var(--green-p);display:flex;gap:4px;align-items:center;}
+.dot{width:5px;height:5px;background:var(--green-l);border-radius:50%;animation:td .8s ease infinite;}
+.dot:nth-child(2){animation-delay:.15s;} .dot:nth-child(3){animation-delay:.3s;}
+@keyframes td{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.cw-qr{padding:9px 13px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid rgba(0,0,0,.05);}
+.qr-btn{font-size:11px;padding:5px 11px;background:var(--green-mid);color:var(--green);border:1px solid var(--b-green);cursor:pointer;transition:all .25s;white-space:nowrap;}
+.qr-btn:hover{background:var(--green);color:#fff;}
+.cw-inp-row{display:flex;border-top:1px solid rgba(0,0,0,.06);padding:11px 13px;gap:7px;}
+.cw-inp{flex:1;border:1px solid var(--b-green);padding:8px 12px;font-size:13px;background:var(--green-p);color:var(--dark);}
+.cw-inp:focus{outline:none;border-color:var(--green);}
+.cw-send{background:var(--green);color:#fff;border:none;padding:8px 15px;cursor:pointer;font-size:13px;transition:background .3s;}
+.cw-send:hover{background:#3a6347;}
+
+/* ================================================================
+   STAFF PORTAL — LOGIN PAGE
+   <!-- This login system is for prototype/demo only. -->
+================================================================ */
+#portal-page{
+  min-height:100vh;background:var(--off);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+#portal-page.active{display:flex;}
+.portal-split{
+  width:100%;max-width:1000px;min-height:600px;
+  display:grid;grid-template-columns:1fr 1fr;box-shadow:0 20px 80px rgba(0,0,0,.1);
+}
+/* Left panel — dark with gold/green accents */
+.portal-left{
+  background:var(--dark);
+  padding:56px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.portal-left::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(74,124,89,.18) 0%,transparent 70%);
+  border-radius:50%;
+}
+.portal-left::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:250px;height:250px;
+  background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);
+  border-radius:50%;
+}
+.portal-brand-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;position:relative;z-index:1;}
+.portal-brand-tag{font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);display:block;margin:2px 0 36px;position:relative;z-index:1;}
+.portal-left h2{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:400;color:#fff;margin-bottom:14px;position:relative;z-index:1;}
+.portal-left h2 em{font-style:italic;color:var(--gold);}
+.portal-left p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:32px;position:relative;z-index:1;}
+.portal-perks{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;}
+.portal-perk{display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.55);}
+/* Green check icons on perks */
+.portal-perk i{color:var(--green-l);width:16px;}
+.portal-perk span strong{color:rgba(255,255,255,.85);font-weight:500;}
+/* Right panel — white login form */
+.portal-right{background:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;}
+.portal-right-title{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--dark);margin-bottom:6px;}
+.portal-right-sub{font-size:13px;color:var(--muted);margin-bottom:36px;line-height:1.7;}
+/* Input with green focus */
+.portal-input-wrap{position:relative;margin-bottom:18px;}
+.portal-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--green);font-size:14px;}
+.portal-input{
+  width:100%;background:var(--off);border:1px solid rgba(0,0,0,.08);
+  border-bottom:2px solid rgba(201,168,76,.25);
+  padding:13px 13px 13px 42px;font-family:'Jost',sans-serif;font-size:15px;color:var(--dark);
+  transition:all .3s;
+}
+.portal-input:focus{outline:none;border-bottom-color:var(--green);background:#fff;}
+.portal-input::placeholder{color:rgba(0,0,0,.3);font-size:14px;}
+.portal-label{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.portal-forgot{font-size:12px;color:var(--green);text-align:right;margin-top:-10px;margin-bottom:26px;cursor:pointer;transition:opacity .2s;}
+.portal-forgot:hover{opacity:.7;}
+.portal-login-btn{
+  width:100%;padding:15px;background:var(--gold);color:#fff;
+  font-family:'Jost',sans-serif;font-weight:500;font-size:13px;letter-spacing:.2em;
+  text-transform:uppercase;border:none;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.portal-login-btn:hover{background:var(--gold-d);transform:translateY(-1px);box-shadow:var(--sh-gold);}
+.portal-demo-note{
+  margin-top:20px;padding:12px 16px;
+  background:var(--green-mid);border-left:3px solid var(--green);
+  font-size:12px;color:var(--muted);line-height:1.6;
+}
+.portal-demo-note strong{color:var(--green);}
+.portal-back{
+  font-size:12px;color:var(--muted);text-align:center;margin-top:18px;
+  cursor:pointer;transition:color .2s;letter-spacing:.05em;
+}
+.portal-back:hover{color:var(--green);}
+.portal-back i{margin-right:5px;}
+
+/* ================================================================
+   STAFF DASHBOARD
+================================================================ */
+#dash-page{min-height:100vh;background:var(--off);display:none;}
+#dash-page.active{display:block;}
+/* Sidebar */
+.dash-layout{display:flex;min-height:100vh;}
+.dash-sidebar{
+  width:240px;background:var(--dark);flex-shrink:0;
+  display:flex;flex-direction:column;padding:28px 0;
+  position:fixed;top:0;left:0;bottom:0;z-index:100;
+}
+.dash-sb-brand{padding:0 24px 28px;border-bottom:1px solid rgba(255,255,255,.07);}
+.dash-sb-brand-n{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;}
+.dash-sb-brand-t{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-top:2px;}
+.dash-sb-menu{flex:1;padding:22px 0;}
+.dash-sb-section{font-size:9.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.25);padding:0 24px;margin:18px 0 8px;}
+.dash-sb-link{
+  display:flex;align-items:center;gap:11px;padding:11px 24px;
+  font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .25s;
+  border-left:3px solid transparent;
+}
+.dash-sb-link i{width:16px;font-size:13px;}
+.dash-sb-link:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04);}
+/* Active — green accent */
+.dash-sb-link.active{color:#fff;background:rgba(74,124,89,.15);border-left-color:var(--green);}
+.dash-sb-link.active i{color:var(--green-l);}
+.dash-sb-bottom{padding:20px 24px;border-top:1px solid rgba(255,255,255,.07);}
+.dash-logout{
+  display:flex;align-items:center;gap:9px;font-size:13px;
+  color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s;
+}
+.dash-logout:hover{color:var(--gold-l);}
+/* Main content */
+.dash-main{margin-left:240px;flex:1;padding:0;}
+/* Top bar */
+.dash-topbar{
+  background:#fff;border-bottom:1px solid rgba(0,0,0,.06);
+  padding:0 36px;height:64px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.dash-topbar-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--dark);}
+.dash-topbar-right{display:flex;align-items:center;gap:16px;}
+.dash-user{display:flex;align-items:center;gap:9px;}
+.dash-avatar{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--green),var(--green-l));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;font-weight:500;
+}
+.dash-uname{font-size:14px;font-weight:500;color:var(--dark);}
+.dash-urole{font-size:11px;color:var(--green);letter-spacing:.05em;}
+/* Content area */
+.dash-content{padding:32px 36px;}
+/* Stat cards */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px;}
+.ds-card{
+  background:#fff;padding:24px;box-shadow:var(--sh);
+  display:flex;align-items:center;gap:16px;
+  border-bottom:3px solid var(--gold);transition:transform .3s;
+}
+.ds-card:hover{transform:translateY(-2px);}
+/* Green variant */
+.ds-card.green{border-bottom-color:var(--green);}
+.ds-card.red{border-bottom-color:#e74c3c;}
+.ds-card.blue{border-bottom-color:#3498db;}
+.ds-icon{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.ds-icon.gold-ic{background:var(--gold-p);color:var(--gold);}
+.ds-icon.green-ic{background:var(--green-mid);color:var(--green);}
+.ds-icon.red-ic{background:rgba(231,76,60,.08);color:#e74c3c;}
+.ds-icon.blue-ic{background:rgba(52,152,219,.08);color:#3498db;}
+.ds-val{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;color:var(--dark);line-height:1;}
+.ds-lbl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+/* Tabs */
+.dash-tabs{display:flex;gap:0;margin-bottom:22px;border-bottom:1px solid rgba(0,0,0,.06);}
+.dash-tab{
+  padding:11px 20px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all .25s;border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.dash-tab:hover{color:var(--green);}
+.dash-tab.active{color:var(--green);border-bottom-color:var(--green);}
+/* Table */
+.dash-table-wrap{background:#fff;box-shadow:var(--sh);}
+.dth{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid rgba(0,0,0,.05);}
+.dth-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--dark);}
+.dth-actions{display:flex;gap:10px;align-items:center;}
+.dash-search{
+  background:var(--off);border:1px solid var(--b-green);
+  padding:8px 14px;font-size:13px;color:var(--dark);width:200px;
+}
+.dash-search:focus{outline:none;border-color:var(--green);}
+table.dt{width:100%;border-collapse:collapse;}
+table.dt th{
+  font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);padding:13px 18px;text-align:left;
+  background:var(--off);border-bottom:1px solid rgba(0,0,0,.05);
+}
+table.dt td{padding:15px 18px;font-size:13.5px;border-bottom:1px solid rgba(0,0,0,.038);color:var(--text);vertical-align:middle;}
+table.dt tr:last-child td{border-bottom:none;}
+table.dt tbody tr:hover td{background:var(--green-p);}  /* ← green hover row */
+/* Status badges */
+.sb{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+.sb-pend{background:rgba(201,168,76,.1);color:var(--gold-d);border:1px solid rgba(201,168,76,.2);}
+.sb-conf{background:var(--green-mid);color:var(--green);border:1px solid var(--b-green);}
+.sb-canc{background:rgba(231,76,60,.07);color:#c0392b;border:1px solid rgba(231,76,60,.15);}
+/* Action buttons */
+.act-wrap{display:flex;gap:5px;flex-wrap:wrap;}
+.act{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border:none;cursor:pointer;transition:all .22s;font-family:'Jost',sans-serif;font-weight:500;}
+.act-ok{background:var(--green);color:#fff;}
+.act-ok:hover{background:#3a6347;}
+.act-no{background:rgba(231,76,60,.08);color:#c0392b;border:1px solid rgba(231,76,60,.12);}
+.act-no:hover{background:#e74c3c;color:#fff;}
+.act-call{background:var(--gold-p);color:var(--gold-d);}
+.act-call:hover{background:var(--gold);color:#fff;}
+.act-view{background:var(--green-mid);color:var(--green);}
+.act-view:hover{background:var(--green);color:#fff;}
+/* Guest info modal */
+.guest-modal{
+  position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.guest-modal.open{display:flex;}
+.gm-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);}
+.gm-box{
+  position:relative;z-index:1;background:#fff;width:100%;max-width:560px;
+  box-shadow:0 24px 80px rgba(0,0,0,.18);
+}
+.gm-head{
+  padding:22px 28px;border-bottom:1px solid rgba(0,0,0,.06);
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:3px solid var(--gold);
+}
+.gm-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--dark);}
+.gm-close{background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer;transition:color .2s;}
+.gm-close:hover{color:var(--dark);}
+.gm-body{padding:28px;}
+.gm-rows{display:flex;flex-direction:column;gap:0;}
+.gm-row{display:flex;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.05);}
+.gm-row:last-child{border-bottom:none;}
+.gm-key{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);width:140px;flex-shrink:0;padding-top:2px;}
+.gm-val{font-size:15px;color:var(--dark);}
+.gm-foot{padding:16px 28px;border-top:1px solid rgba(0,0,0,.06);display:flex;gap:10px;justify-content:flex-end;}
+/* Room availability grid */
+.avail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.av-card{background:#fff;padding:20px;box-shadow:var(--sh);border-top:3px solid var(--gold);}
+.av-card.avail{border-top-color:var(--green);}
+.av-card.booked{border-top-color:#e74c3c;}
+.av-room-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--dark);margin-bottom:5px;}
+.av-room-type{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.av-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+.av-status.a{color:var(--green);}
+.av-status.b{color:#e74c3c;}
+.av-dot{width:6px;height:6px;border-radius:50%;}
+.av-dot.a{background:var(--green);}
+.av-dot.b{background:#e74c3c;}
+.av-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-top:8px;}
+/* Dashboard sections */
+.dash-section{display:none;}
+.dash-section.active{display:block;}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media(max-width:1024px){
+  .rooms-grid{grid-template-columns:1fr 1fr;}
+  .amen-grid{grid-template-columns:repeat(3,1fr);}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .bp-grid{grid-template-columns:1fr;}
+  .dash-stats{grid-template-columns:repeat(2,1fr);}
+  .avail-grid{grid-template-columns:repeat(2,1fr);}
+  .portal-split{grid-template-columns:1fr;}
+  .portal-left{display:none;}
+}
+@media(max-width:768px){
+  .container{padding:0 20px;}
+  .nav-links{display:none;}
+  .about-grid,.contact-grid,.testi-grid{grid-template-columns:1fr;}
+  .ai-sec{display:none;}
+  .rooms-grid{grid-template-columns:1fr;}
+  .amen-grid{grid-template-columns:repeat(2,1fr);}
+  #gstrip{grid-template-columns:repeat(2,1fr);height:200px;}
+  .pay-opts{grid-template-columns:repeat(2,1fr);}
+  .frow{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr;}
+  .qbar-inner{flex-direction:column;}
+  .qb{border-right:none;border-bottom:1px solid var(--b-gold);}
+  .qb-btn{padding:18px;justify-content:center;}
+  #chat-window{width:calc(100vw - 28px);right:14px;}
+  .dash-sidebar{transform:translateX(-100%);}
+  .dash-main{margin-left:0;}
+  .dash-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"><i class="fas fa-check-circle toast-ic"></i><div class="toast-t"><strong id="t-title"></strong><span id="t-msg"></span></div></div>
+
+<!-- ================================================================
+     NAVIGATION
+================================================================ -->
+<nav id="nav" class="tr">
+  <div class="nav-logo" onclick="showPage('home')">
+    <span class="nav-logo-n">Buddha Resort</span>
+    <span class="nav-logo-t">Luxury & Serenity</span>
+  </div>
+  <div class="nav-links">
+    <a href="#" onclick="goSection('about')">About</a>
+    <a href="#" onclick="goSection('rooms-sec')">Rooms</a>
+    <a href="#" onclick="goSection('amen')">Amenities</a>
+    <a href="#" onclick="goSection('contact-sec')">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-portal-btn btn" onclick="showPage('portal')"><i class="fas fa-lock"></i>&nbsp; Staff Portal</button>
+    <button class="btn btn-green btn-sm" onclick="goSection('qbar')"><i class="fas fa-calendar-check"></i> Book Now</button>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HOME PAGE
+================================================================ -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-c">
+      <span class="hero-script">Welcome to</span>
+      <h1 class="hero-title">Buddha Resort</h1>
+      <div class="hero-line"></div>
+      <p class="hero-tag">Relax &nbsp;·&nbsp; Stay &nbsp;·&nbsp; Experience</p>
+      <div class="hero-btns">
+        <button class="btn btn-green" onclick="goSection('qbar')"><i class="fas fa-calendar-check"></i> Book Your Stay</button>
+        <button class="hero-ghost" onclick="goSection('about')">Discover More</button>
+      </div>
+    </div>
+    <div class="hero-scroll" onclick="goSection('qbar')">
+      <div class="hero-scroll-l"></div><span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- QUICK BOOK BAR -->
+  <div id="qbar">
+    <div class="qbar-inner">
+      <div class="qb"><span class="qb-l">Check In</span><input type="date" class="qb-i" id="qb-ci"/></div>
+      <div class="qb"><span class="qb-l">Check Out</span><input type="date" class="qb-i" id="qb-co"/></div>
+      <div class="qb">
+        <span class="qb-l">Room Type</span>
+        <select class="qb-i" id="qb-room">
+          <option value="">Select Room</option>
+          <option value="deluxe">Deluxe Garden Room</option>
+          <option value="villa">Pool Villa Suite</option>
+          <option value="signature">Buddha Signature Suite</option>
+          <option value="family">Family Pool Residence</option>
+          <option value="zen">Zen Wellness Retreat</option>
+        </select>
+      </div>
+      <div class="qb">
+        <span class="qb-l">Guests</span>
+        <select class="qb-i" id="qb-guests">
+          <option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option>
+        </select>
+      </div>
+      <button class="qb-btn" onclick="qbSearch()"><i class="fas fa-search"></i> Check Availability</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding:100px 0;background:#fff;">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-imgs rv">
+          <img class="ai-main" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80" alt="Pool"/>
+          <img class="ai-sec" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" alt="Lounge"/>
+          <div class="ai-badge"><span class="ai-badge-n">15</span><span class="ai-badge-t">Years of Excellence</span></div>
+        </div>
+        <div class="rv d2">
+          <span class="sec-tag no-line">Our Story</span>
+          <h2 class="sec-title">Where <em>Peace</em> Meets Luxury</h2>
+          <div class="divider"></div>
+          <p style="font-size:15px;color:var(--muted);margin-bottom:17px;">Nestled in tropical serenity, Buddha Resort is a sanctuary designed for those who seek the perfect union of comfort, culture, and calm. Since 2009, we have crafted unforgettable experiences for guests worldwide.</p>
+          <p style="font-size:15px;color:var(--muted);margin-bottom:22px;">From stunning infinity pools to world-class dining, every detail at Buddha Resort is curated to exceed expectation.</p>
+          <div class="about-feats">
+            <div class="af"><i class="fas fa-swimming-pool"></i> 3 Swimming Pools</div>
+            <div class="af"><i class="fas fa-utensils"></i> Fine Dining Restaurant</div>
+            <div class="af"><i class="fas fa-dumbbell"></i> State-of-Art Gym</div>
+            <div class="af"><i class="fas fa-glass-cheers"></i> Events Venue</div>
+            <div class="af"><i class="fas fa-spa"></i> Wellness & Spa</div>
+            <div class="af"><i class="fas fa-bed"></i> 120 Premium Rooms</div>
+          </div>
+          <button class="btn btn-o-gold" onclick="goSection('rooms-sec')">Explore Our Rooms</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <div id="gstrip">
+    <div class="gs-item"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80" alt="Pool"/></div>
+    <div class="gs-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Dining"/></div>
+    <div class="gs-item"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80" alt="Spa"/></div>
+    <div class="gs-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="Room"/></div>
+    <div class="gs-item"><img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=400&q=80" alt="Resort"/></div>
+  </div>
+
+  <!-- ROOMS — pale green section bg -->
+  <section id="rooms-sec">
+    <div class="container">
+      <div class="text-c rv"><span class="sec-tag c">Accommodation</span><h2 class="sec-title">Our <em>Rooms</em> & Suites</h2><div class="divider c"></div><p class="sub c">Each room is a private retreat — thoughtfully designed with premium furnishings, natural materials, and breathtaking views.</p></div>
+      <div class="rooms-grid" id="rooms-grid"></div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amen">
+    <div class="container">
+      <div class="text-c rv" style="margin-bottom:52px;">
+        <span class="sec-tag c" style="color:var(--gold-l);">Resort Facilities</span>
+        <h2 class="sec-title" style="color:#fff;">World-Class <em>Amenities</em></h2>
+        <div class="divider c" style="background:linear-gradient(to right,var(--green-l),var(--green));"></div>
+        <p class="sub c" style="color:rgba(255,255,255,.46);">Indulge in everything our resort has to offer — crafted for your ultimate comfort.</p>
+      </div>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card rv"><i class="fas fa-swimming-pool amen-icon"></i><div class="amen-name">Swimming Pools</div><p class="amen-desc">3 stunning pools including infinity and children's pool</p></div>
+      <div class="amen-card rv d1"><i class="fas fa-spa amen-icon"></i><div class="amen-name">Spa & Wellness</div><p class="amen-desc">Full-service spa with traditional and modern therapies</p></div>
+      <div class="amen-card rv d2"><i class="fas fa-dumbbell amen-icon"></i><div class="amen-name">Fitness Center</div><p class="amen-desc">State-of-the-art gym open 24 hours with personal trainers</p></div>
+      <div class="amen-card rv d3"><i class="fas fa-utensils amen-icon"></i><div class="amen-name">Fine Dining</div><p class="amen-desc">2 restaurants and poolside bar with international cuisine</p></div>
+      <div class="amen-card rv d4"><i class="fas fa-glass-cheers amen-icon"></i><div class="amen-name">Events Venue</div><p class="amen-desc">Elegant halls for weddings, conferences and celebrations</p></div>
+      <div class="amen-card rv d4"><i class="fas fa-leaf amen-icon"></i><div class="amen-name">Meditation Garden</div><p class="amen-desc">Tranquil spaces for yoga and morning meditation</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testi">
+    <div class="container">
+      <div class="text-c rv"><span class="sec-tag c">Guest Stories</span><h2 class="sec-title">What Our <em>Guests</em> Say</h2><div class="divider c"></div></div>
+      <div class="testi-grid">
+        <div class="tc rv d1"><span class="tc-q">"</span><p class="tc-text">Buddha Resort exceeded every expectation. The pool villa was breathtaking, the staff incredibly warm, and the food absolutely divine.</p><div class="tc-stars">★★★★★</div><div class="tc-auth"><img class="tc-av" src="https://i.pravatar.cc/100?img=1" alt="Maria"/><div><div class="tc-name">Maria Santos</div><div class="tc-from">Manila, Philippines</div></div></div></div>
+        <div class="tc rv d2"><span class="tc-q">"</span><p class="tc-text">The Zen Wellness Retreat package was transformative. Daily yoga, organic meals, and the most peaceful spa I've ever experienced.</p><div class="tc-stars">★★★★★</div><div class="tc-auth"><img class="tc-av" src="https://i.pravatar.cc/100?img=5" alt="James"/><div><div class="tc-name">James Lim</div><div class="tc-from">Singapore</div></div></div></div>
+        <div class="tc rv d3"><span class="tc-q">"</span><p class="tc-text">We hosted our wedding here and it was pure magic. The events team was professional and every guest loved the setup.</p><div class="tc-stars">★★★★★</div><div class="tc-auth"><img class="tc-av" src="https://i.pravatar.cc/100?img=9" alt="Ana"/><div><div class="tc-name">Ana & Robert Cruz</div><div class="tc-from">Cebu, Philippines</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT — pale green bg -->
+  <section id="contact-sec">
+    <div class="container">
+      <div class="text-c rv" style="margin-bottom:50px;"><span class="sec-tag c">Get In Touch</span><h2 class="sec-title">Contact <em>Us</em></h2><div class="divider c"></div><p class="sub c">Our team is available 24/7 to assist with inquiries, reservations, and special requests.</p></div>
+      <div class="contact-grid">
+        <div class="rv">
+          <div class="cc-items">
+            <div class="cc-item"><div class="cc-icon"><i class="fas fa-phone"></i></div><div><div class="cc-lbl">Phone</div><div class="cc-val">+63 917 123 4567</div></div></div>
+            <div class="cc-item"><div class="cc-icon"><i class="fas fa-envelope"></i></div><div><div class="cc-lbl">Email</div><div class="cc-val">info@buddharesort.com</div></div></div>
+            <div class="cc-item"><div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="cc-lbl">Address</div><div class="cc-val">123 Serenity Blvd, Palawan, PH 5300</div></div></div>
+            <div class="cc-item"><div class="cc-icon"><i class="fas fa-clock"></i></div><div><div class="cc-lbl">Hours</div><div class="cc-val">Open 24 Hours, 7 Days</div></div></div>
+          </div>
+          <div class="map-wrap"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62795!2d119.389!3d9.739!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33b8fb0d4cebc5c5%3A0x7c5e9a0c5b7d3b1a!2sPalawan%2C+Philippines!5e0!3m2!1sen!2sph!4v1698765432100" allowfullscreen="" loading="lazy" title="Location"></iframe></div>
+        </div>
+        <div class="cf rv d2">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--dark);margin-bottom:5px;">Send a Message</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:26px;">We'll respond within 24 hours.</div>
+          <div class="frow"><div class="fg"><label class="fl">Name</label><input class="fc" id="c-name" placeholder="Your full name"/></div><div class="fg"><label class="fl">Email</label><input class="fc" id="c-email" placeholder="your@email.com"/></div></div>
+          <div class="fg"><label class="fl">Subject</label><select class="fc" id="c-subj"><option>General Inquiry</option><option>Room Reservation</option><option>Events & Weddings</option><option>Feedback</option></select></div>
+          <div class="fg"><label class="fl">Message</label><textarea class="fc" id="c-msg" placeholder="How can we help you?"></textarea></div>
+          <button class="btn btn-green btn-w" onclick="sendContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="ft-top">
+        <div><div class="ft-logo-n">Buddha Resort</div><span class="ft-logo-t">Relax. Stay. Experience.</span><p class="ft-p">A sanctuary of calm and luxury in the Philippines. Where every moment becomes a cherished memory.</p><div class="ft-soc"><a class="soc" href="#"><i class="fab fa-facebook-f"></i></a><a class="soc" href="#"><i class="fab fa-instagram"></i></a><a class="soc" href="#"><i class="fab fa-twitter"></i></a><a class="soc" href="#"><i class="fab fa-youtube"></i></a><a class="soc" href="#"><i class="fab fa-tripadvisor"></i></a></div></div>
+        <div><div class="ft-ct">Quick Links</div><div class="ft-links"><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="goSection('about')">About Us</a><a href="#" onclick="goSection('rooms-sec')">Rooms & Suites</a><a href="#" onclick="goSection('amen')">Amenities</a><a href="#" onclick="goSection('contact-sec')">Contact</a></div></div>
+        <div><div class="ft-ct">Services</div><div class="ft-links"><a href="#">Swimming Pools</a><a href="#">Spa & Wellness</a><a href="#">Fine Dining</a><a href="#">Events Venue</a><a href="#">Gym & Fitness</a><a href="#">Airport Transfer</a></div></div>
+        <div><div class="ft-ct">Contact</div><div class="ft-cis"><div class="ft-ci"><i class="fas fa-map-marker-alt"></i>123 Serenity Blvd, Palawan, PH 5300</div><div class="ft-ci"><i class="fas fa-phone"></i>+63 917 123 4567</div><div class="ft-ci"><i class="fas fa-envelope"></i>info@buddharesort.com</div><div class="ft-ci"><i class="fas fa-clock"></i>Open 24/7</div></div></div>
+      </div>
+      <div class="ft-bot"><div class="ft-copy">© 2025 Buddha Resort. All Rights Reserved.</div><div class="ft-blinks"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+    </div>
+  </footer>
+</div><!-- /home-page -->
+
+<!-- ================================================================
+     BOOKING PAGE
+================================================================ -->
+<div id="booking-page" class="page">
+  <div class="bp-hero"><div><h1>Reserve Your Stay</h1><p>Complete your booking below</p></div></div>
+  <div class="bp-body">
+    <div style="margin-bottom:18px;"><button class="btn btn-o-dark btn-sm" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back</button></div>
+    <div class="bp-grid">
+      <div>
+        <div id="bp-room-card" class="bp-room-card"><img id="bp-img" class="bp-room-img" src="" alt="Room"/><div class="bp-room-info"><div class="bp-room-name" id="bp-name"></div><div class="bp-room-price" id="bp-price-d"></div><div class="bp-feats" id="bp-feats"></div></div></div>
+        <div class="price-box" id="price-box" style="display:none;">
+          <div class="pb-ttl">Price Summary</div>
+          <div class="pb-row"><span>Room rate</span><span id="pb-rate"></span></div>
+          <div class="pb-row"><span>Nights</span><span id="pb-nights"></span></div>
+          <div class="pb-row"><span>Subtotal</span><span id="pb-sub"></span></div>
+          <div class="pb-row"><span>VAT (12%)</span><span id="pb-vat"></span></div>
+          <div class="pb-row" style="margin-top:4px;"><span>Total</span><span id="pb-total" style="color:var(--gold);font-size:18px;"></span></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-card-title">Your Details</div>
+        <div class="form-card-sub">Fill in your information to complete the reservation.</div>
+        <div class="frow"><div class="fg"><label class="fl">First Name</label><input class="fc" id="b-fn" placeholder="Juan"/></div><div class="fg"><label class="fl">Last Name</label><input class="fc" id="b-ln" placeholder="Dela Cruz"/></div></div>
+        <div class="frow"><div class="fg"><label class="fl">Email</label><input class="fc" id="b-email" type="email" placeholder="juan@email.com"/></div><div class="fg"><label class="fl">Phone</label><input class="fc" id="b-phone" placeholder="+63 9XX XXX XXXX"/></div></div>
+        <div class="frow"><div class="fg"><label class="fl">Check-In</label><input class="fc" id="b-ci" type="date" onchange="calcTotal()"/></div><div class="fg"><label class="fl">Check-Out</label><input class="fc" id="b-co" type="date" onchange="calcTotal()"/></div></div>
+        <div class="fg"><label class="fl">Guests</label><select class="fc" id="b-guests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option></select></div>
+        <div class="fg"><label class="fl">Special Requests</label><textarea class="fc" id="b-req" placeholder="Honeymoon setup, dietary needs, early check-in..."></textarea></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--dark);margin-bottom:13px;">Payment Method</div>
+        <div class="pay-opts">
+          <div class="pay-opt sel" onclick="selPay(this,'card')"><i class="fas fa-credit-card pay-opt-icon"></i><div class="pay-opt-name">Visa / Mastercard</div></div>
+          <div class="pay-opt" onclick="selPay(this,'bpi')"><i class="fas fa-university pay-opt-icon"></i><div class="pay-opt-name">BPI Online</div></div>
+          <div class="pay-opt" onclick="selPay(this,'bdo')"><i class="fas fa-piggy-bank pay-opt-icon"></i><div class="pay-opt-name">BDO Online</div></div>
+          <div class="pay-opt" onclick="selPay(this,'gcash')"><i class="fas fa-mobile-alt pay-opt-icon"></i><div class="pay-opt-name">GCash / Maya</div></div>
+          <div class="pay-opt" onclick="selPay(this,'transfer')"><i class="fas fa-exchange-alt pay-opt-icon"></i><div class="pay-opt-name">Bank Transfer</div></div>
+          <div class="pay-opt" onclick="selPay(this,'deposit')"><i class="fas fa-shield-alt pay-opt-icon"></i><div class="pay-opt-name">50% Deposit</div></div>
+        </div>
+        <div class="card-det show" id="card-det">
+          <div class="frow"><div class="fg"><label class="fl">Card Number</label><input class="fc" placeholder="1234 5678 9012 3456"/></div><div class="fg"><label class="fl">Cardholder</label><input class="fc" placeholder="JUAN DELA CRUZ"/></div></div>
+          <div class="frow"><div class="fg"><label class="fl">Expiry</label><input class="fc" placeholder="MM/YY"/></div><div class="fg"><label class="fl">CVV</label><input class="fc" placeholder="123"/></div></div>
+        </div>
+        <button class="btn btn-green btn-w" style="padding:16px;" onclick="submitBooking()"><i class="fas fa-calendar-check"></i> Confirm Reservation</button>
+        <div class="booking-notice"><i class="fas fa-info-circle"></i> Your booking will be marked <strong>Pending Confirmation</strong>. Our staff will contact you within 24 hours to confirm.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     STAFF PORTAL — LOGIN
+     <!-- This login system is for prototype/demo only. -->
+================================================================ -->
+<div id="portal-page" class="page">
+  <div class="portal-split">
+    <!-- Left decorative panel -->
+    <div class="portal-left">
+      <div class="portal-brand-name">Buddha Resort</div>
+      <span class="portal-brand-tag">Staff Portal</span>
+      <h2>Welcome back,<br><em>Resort Team</em></h2>
+      <p>Manage reservations, track bookings, and serve your guests with excellence — all from one dashboard.</p>
+      <div class="portal-perks">
+        <div class="portal-perk"><i class="fas fa-check-circle"></i><span><strong>Booking Management</strong> — View & confirm reservations</span></div>
+        <div class="portal-perk"><i class="fas fa-check-circle"></i><span><strong>Guest Information</strong> — Access customer details</span></div>
+        <div class="portal-perk"><i class="fas fa-check-circle"></i><span><strong>Room Availability</strong> — Real-time room status</span></div>
+        <div class="portal-perk"><i class="fas fa-check-circle"></i><span><strong>Call Tracking</strong> — Log confirmation calls</span></div>
+      </div>
+    </div>
+    <!-- Right login form -->
+    <div class="portal-right">
+      <div style="font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold);margin-bottom:4px;">Buddha Resort</div>
+      <div class="portal-right-title">Staff Login</div>
+      <div class="portal-right-sub">Enter your credentials to access the dashboard.<br>All staff actions are logged for security.</div>
+      <div>
+        <label class="portal-label">Email Address</label>
+        <div class="portal-input-wrap"><i class="fas fa-envelope portal-input-icon"></i><input class="portal-input" type="email" id="p-email" placeholder="staff@buddharesort.com"/></div>
+      </div>
+      <div>
+        <label class="portal-label">Password</label>
+        <div class="portal-input-wrap"><i class="fas fa-lock portal-input-icon"></i><input class="portal-input" type="password" id="p-pass" placeholder="••••••••"/></div>
+      </div>
+      <div class="portal-forgot">Forgot your password?</div>
+      <button class="portal-login-btn" onclick="portalLogin()"><i class="fas fa-sign-in-alt"></i> Login to Dashboard</button>
+      <div class="portal-demo-note">
+        <strong><i class="fas fa-flask"></i> Prototype Demo:</strong> Enter <em>any</em> email and password to log in. This portal is for demonstration purposes only.
+      </div>
+      <div class="portal-back" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Resort Website</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     STAFF DASHBOARD
+================================================================ -->
+<div id="dash-page" class="page">
+  <!-- Guest info modal -->
+  <div class="guest-modal" id="guest-modal">
+    <div class="gm-overlay" onclick="closeGuestModal()"></div>
+    <div class="gm-box">
+      <div class="gm-head"><div class="gm-title">Guest Information</div><button class="gm-close" onclick="closeGuestModal()"><i class="fas fa-times"></i></button></div>
+      <div class="gm-body"><div class="gm-rows" id="gm-rows"></div></div>
+      <div class="gm-foot"><button class="btn btn-o-dark btn-sm" onclick="closeGuestModal()">Close</button><button class="btn btn-gold btn-sm"><i class="fas fa-phone"></i> Call Guest</button></div>
+    </div>
+  </div>
+
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <div class="dash-sb-brand">
+        <div class="dash-sb-brand-n">Buddha Resort</div>
+        <span class="dash-sb-brand-t">Staff Dashboard</span>
+      </div>
+      <nav class="dash-sb-menu">
+        <div class="dash-sb-section">Main</div>
+        <div class="dash-sb-link active" onclick="switchSection('overview',this)"><i class="fas fa-tachometer-alt"></i> Overview</div>
+        <div class="dash-sb-section">Bookings</div>
+        <div class="dash-sb-link" onclick="switchSection('new-requests',this)"><i class="fas fa-bell"></i> New Requests <span id="sb-pending-count" style="background:var(--gold);color:#fff;padding:1px 7px;font-size:10px;border-radius:9px;margin-left:4px;"></span></div>
+        <div class="dash-sb-link" onclick="switchSection('all-bookings',this)"><i class="fas fa-list"></i> All Bookings</div>
+        <div class="dash-sb-link" onclick="switchSection('confirmed',this)"><i class="fas fa-check-circle"></i> Confirmed</div>
+        <div class="dash-sb-link" onclick="switchSection('pending',this)"><i class="fas fa-clock"></i> Pending</div>
+        <div class="dash-sb-section">Resort</div>
+        <div class="dash-sb-link" onclick="switchSection('rooms',this)"><i class="fas fa-door-open"></i> Room Availability</div>
+        <div class="dash-sb-link" onclick="switchSection('guests',this)"><i class="fas fa-users"></i> Guest Directory</div>
+      </nav>
+      <div class="dash-sb-bottom">
+        <div class="dash-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i>&nbsp; Logout</div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="dash-main">
+      <!-- Top bar -->
+      <div class="dash-topbar">
+        <div class="dash-topbar-title" id="dash-page-title">Overview</div>
+        <div class="dash-topbar-right">
+          <button class="btn btn-o-green btn-sm" onclick="showPage('home')"><i class="fas fa-external-link-alt"></i> View Site</button>
+          <div class="dash-user"><div class="dash-avatar" id="dash-av">S</div><div><div class="dash-uname" id="dash-uname">Staff Member</div><div class="dash-urole">Front Desk</div></div></div>
+        </div>
+      </div>
+
+      <div class="dash-content">
+
+        <!-- OVERVIEW -->
+        <div class="dash-section active" id="sec-overview">
+          <div class="dash-stats" id="dash-stats"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="dash-table-wrap">
+              <div class="dth"><div class="dth-title">Recent Requests</div></div>
+              <table class="dt"><thead><tr><th>Guest</th><th>Room</th><th>Status</th><th>Action</th></tr></thead><tbody id="recent-tbody"></tbody></table>
+            </div>
+            <div class="dash-table-wrap">
+              <div class="dth"><div class="dth-title">Room Status</div></div>
+              <table class="dt"><thead><tr><th>Room</th><th>Type</th><th>Status</th><th>Price</th></tr></thead>
+              <tbody>
+                <tr><td><strong>101</strong></td><td>Deluxe Garden</td><td><span class="sb sb-conf"><i class="fas fa-circle" style="font-size:7px;"></i> Occupied</span></td><td style="color:var(--gold);">₱4,800</td></tr>
+                <tr><td><strong>205</strong></td><td>Pool Villa</td><td><span class="sb sb-pend">Available</span></td><td style="color:var(--gold);">₱9,500</td></tr>
+                <tr><td><strong>301</strong></td><td>Signature Suite</td><td><span class="sb sb-conf"><i class="fas fa-circle" style="font-size:7px;"></i> Occupied</span></td><td style="color:var(--gold);">₱18,000</td></tr>
+                <tr><td><strong>102</strong></td><td>Family Pool</td><td><span class="sb sb-pend">Available</span></td><td style="color:var(--gold);">₱12,500</td></tr>
+                <tr><td><strong>203</strong></td><td>Zen Wellness</td><td><span class="sb sb-conf"><i class="fas fa-circle" style="font-size:7px;"></i> Occupied</span></td><td style="color:var(--gold);">₱7,200</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW REQUESTS -->
+        <div class="dash-section" id="sec-new-requests">
+          <div class="dash-table-wrap">
+            <div class="dth"><div class="dth-title">New Booking Requests</div><div class="dth-actions"><input class="dash-search" placeholder="Search guest..."/></div></div>
+            <div style="overflow-x:auto;"><table class="dt"><thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Guests</th><th>Total</th><th>Actions</th></tr></thead><tbody id="new-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ALL BOOKINGS -->
+        <div class="dash-section" id="sec-all-bookings">
+          <div class="dash-table-wrap">
+            <div class="dth"><div class="dth-title">All Reservations</div><div class="dth-actions"><input class="dash-search" placeholder="Search..."/></div></div>
+            <div style="overflow-x:auto;"><table class="dt"><thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Payment</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="all-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- CONFIRMED -->
+        <div class="dash-section" id="sec-confirmed">
+          <div class="dash-table-wrap">
+            <div class="dth"><div class="dth-title">Confirmed Bookings</div></div>
+            <div style="overflow-x:auto;"><table class="dt"><thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Total</th><th>Actions</th></tr></thead><tbody id="conf-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- PENDING -->
+        <div class="dash-section" id="sec-pending">
+          <div class="dash-table-wrap">
+            <div class="dth"><div class="dth-title">Pending Confirmation</div><div class="dth-actions"><span style="font-size:12px;color:var(--muted);">Staff should call each guest up to 3 times.</span></div></div>
+            <div style="overflow-x:auto;"><table class="dt"><thead><tr><th>ID</th><th>Guest</th><th>Phone</th><th>Room</th><th>Total</th><th>Calls Made</th><th>Actions</th></tr></thead><tbody id="pend-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- ROOM AVAILABILITY -->
+        <div class="dash-section" id="sec-rooms">
+          <div class="avail-grid" id="avail-grid"></div>
+        </div>
+
+        <!-- GUEST DIRECTORY -->
+        <div class="dash-section" id="sec-guests">
+          <div class="dash-table-wrap">
+            <div class="dth"><div class="dth-title">Guest Directory</div><div class="dth-actions"><input class="dash-search" placeholder="Search guest..."/></div></div>
+            <div style="overflow-x:auto;"><table class="dt"><thead><tr><th>Guest Name</th><th>Email</th><th>Phone</th><th>Room Booked</th><th>Stay</th><th>Status</th><th>Info</th></tr></thead><tbody id="guests-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+      </div><!-- /dash-content -->
+    </main>
+  </div>
+</div>
+
+<!-- ================================================================
+     AI CHATBOT
+================================================================ -->
+<button id="chat-fab" onclick="toggleChat()">
+  <i class="fas fa-comments"></i>
+  <span class="chat-badge">AI</span>
+</button>
+<div id="chat-window">
+  <div class="cw-header">
+    <div class="cw-avatar"><i class="fas fa-spa"></i></div>
+    <div><div class="cw-name">Buddha Concierge</div><div class="cw-status">AI-Powered · Always Available</div></div>
+    <button class="cw-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cw-msgs" id="cw-msgs">
+    <div class="msg bot"><div class="msg-bubble">🌿 Hello! Welcome to Buddha Resort. I'm your AI concierge. How can I assist you today?</div><div class="msg-time">Just now</div></div>
+  </div>
+  <div class="cw-typing" id="cw-typing" style="display:none;"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <div class="cw-qr">
+    <button class="qr-btn" onclick="quickReply('What are your room prices?')">Room Prices</button>
+    <button class="qr-btn" onclick="quickReply('What time is check-in?')">Check-in Time</button>
+    <button class="qr-btn" onclick="quickReply('What amenities do you have?')">Amenities</button>
+    <button class="qr-btn" onclick="quickReply('What is your cancellation policy?')">Cancellation</button>
+    <button class="qr-btn" onclick="quickReply('What payment methods do you accept?')">Payment</button>
+    <button class="qr-btn" onclick="quickReply('What are the pool rules?')">Pool Rules</button>
+  </div>
+  <div class="cw-inp-row">
+    <input class="cw-inp" id="chat-input" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="cw-send" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   ROOM DATA
+================================================================ */
+const ROOMS={
+  deluxe:{id:'deluxe',name:'Deluxe Garden Room',price:4800,img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80',badge:'Most Popular',desc:'A serene garden-view retreat with king-size bed, private terrace, and lush tropical surroundings.',feats:['King Bed','Garden View','Private Terrace','Rain Shower','Free WiFi','Smart TV'],ams:[{i:'fa-wifi',t:'Free WiFi'},{i:'fa-snowflake',t:'A/C'},{i:'fa-tv',t:'Smart TV'},{i:'fa-bath',t:'Bathtub'}]},
+  villa:{id:'villa',name:'Pool Villa Suite',price:9500,img:'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=700&q=80',badge:'Best Value',desc:'Your own private plunge pool, expansive living area, and butler service — pure villa indulgence.',feats:['Private Pool','Butler Service','Outdoor Shower','Jacuzzi','King Bed','Full Mini Bar'],ams:[{i:'fa-swimming-pool',t:'Private Pool'},{i:'fa-concierge-bell',t:'Butler'},{i:'fa-wifi',t:'Free WiFi'},{i:'fa-cocktail',t:'Mini Bar'}]},
+  signature:{id:'signature',name:'Buddha Signature Suite',price:18000,img:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=700&q=80',badge:'Signature',desc:'Our crown jewel — panoramic views, infinity jacuzzi, and bespoke amenities with 24/7 butler.',feats:['Infinity Jacuzzi','24/7 Butler','Panoramic Views','Private Dining','200 sqm','Welcome Champagne'],ams:[{i:'fa-hot-tub',t:'Jacuzzi'},{i:'fa-mountain',t:'Panoramic'},{i:'fa-wine-bottle',t:'Champagne'},{i:'fa-concierge-bell',t:'24/7 Butler'}]},
+  family:{id:'family',name:'Family Pool Residence',price:12500,img:'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=700&q=80',badge:'Family',desc:'Spacious 2-bedroom residence with connecting pool, living room, and full kitchen.',feats:['2 Bedrooms','Private Pool','Full Kitchen','Kids Corner','Laundry','Daily Breakfast'],ams:[{i:'fa-swimming-pool',t:'Family Pool'},{i:'fa-utensils',t:'Kitchen'},{i:'fa-child',t:'Kids Area'},{i:'fa-wifi',t:'Free WiFi'}]},
+  zen:{id:'zen',name:'Zen Wellness Retreat',price:7200,img:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80',badge:'Wellness',desc:'Designed for wellbeing — yoga mat, aromatherapy, detox menu, and daily meditation sessions.',feats:['Yoga Corner','Spa Access','Aromatherapy','Organic Mini Bar','Daily Meditation','Detox Menu'],ams:[{i:'fa-spa',t:'Spa Access'},{i:'fa-leaf',t:'Organic'},{i:'fa-pray',t:'Meditation'},{i:'fa-dumbbell',t:'Gym'}]}
+};
+
+/* ================================================================
+   BOOKINGS STATE
+================================================================ */
+let bookings=[
+  {id:'BDH-001',name:'Maria Santos',email:'maria@email.com',phone:'+63 917 111 2222',room:'Pool Villa Suite',ci:'2025-03-15',co:'2025-03-18',guests:'2 Guests',total:'₱32,130',payment:'Visa/Mastercard',status:'Pending',calls:0},
+  {id:'BDH-002',name:'James Lim',email:'james@email.com',phone:'+63 998 333 4444',room:'Zen Wellness Retreat',ci:'2025-03-20',co:'2025-03-24',guests:'1 Guest',total:'₱32,256',payment:'GCash',status:'Confirmed',calls:1},
+  {id:'BDH-003',name:'Ana Cruz',email:'ana@email.com',phone:'+63 917 555 6666',room:'Buddha Signature Suite',ci:'2025-04-01',co:'2025-04-03',guests:'2 Guests',total:'₱40,320',payment:'BDO Online',status:'Confirmed',calls:2},
+  {id:'BDH-004',name:'Luis Reyes',email:'luis@email.com',phone:'+63 929 777 8888',room:'Deluxe Garden Room',ci:'2025-04-05',co:'2025-04-07',guests:'2 Guests',total:'₱10,752',payment:'Bank Transfer',status:'Pending',calls:0},
+  {id:'BDH-005',name:'Sofia Tan',email:'sofia@email.com',phone:'+63 945 999 0000',room:'Family Pool Residence',ci:'2025-04-10',co:'2025-04-14',guests:'4 Guests',total:'₱56,000',payment:'50% Deposit',status:'Cancelled',calls:3},
+  {id:'BDH-006',name:'Marco Dela Rosa',email:'marco@email.com',phone:'+63 917 222 3333',room:'Pool Villa Suite',ci:'2025-04-15',co:'2025-04-18',guests:'2 Guests',total:'₱32,130',payment:'Visa/Mastercard',status:'Pending',calls:1}
+];
+
+let selectedPayment='card';
+let selectedRoomKey='deluxe';
+
+/* ================================================================
+   PAGE SYSTEM
+================================================================ */
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById(p+'-page').classList.add('active');
+  window.scrollTo(0,0);
+  const nav=document.getElementById('nav');
+  if(p==='home'){nav.classList.add('tr');nav.classList.remove('sc');handleNavScroll();}
+  else{nav.classList.remove('tr');nav.classList.add('sc');}
+}
+function goSection(id){
+  showPage('home');
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},100);
+}
+
+/* ================================================================
+   NAV
+================================================================ */
+function handleNavScroll(){
+  if(!document.getElementById('home-page').classList.contains('active'))return;
+  const nav=document.getElementById('nav');
+  if(window.scrollY>60){nav.classList.remove('tr');nav.classList.add('sc');}
+  else{nav.classList.add('tr');nav.classList.remove('sc');}
+}
+window.addEventListener('scroll',handleNavScroll);
+window.addEventListener('load',()=>{document.getElementById('hero').classList.add('ld');});
+
+/* ================================================================
+   SCROLL REVEAL
+================================================================ */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vi');}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* ================================================================
+   RENDER ROOMS
+================================================================ */
+function renderRooms(){
+  document.getElementById('rooms-grid').innerHTML=Object.values(ROOMS).map((r,i)=>`
+    <div class="room-card rv ${['d1','d2','d3','d1','d2'][i]}" onclick="goBook('${r.id}')">
+      <div class="rc-img"><img src="${r.img}" alt="${r.name}" loading="lazy"/><span class="rc-badge">${r.badge}</span></div>
+      <div class="rc-body">
+        <div class="rc-name">${r.name}</div>
+        <div class="rc-price">From <strong>₱${r.price.toLocaleString()}</strong> / night</div>
+        <p class="rc-desc">${r.desc}</p>
+        <div class="rc-ams">${r.ams.map(a=>`<span class="rc-am"><i class="fas ${a.i}"></i>${a.t}</span>`).join('')}</div>
+        <button class="btn btn-green btn-sm" onclick="event.stopPropagation();goBook('${r.id}')"><i class="fas fa-calendar-check"></i> View Details & Book</button>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.rv:not(.vi)').forEach(el=>rvObs.observe(el));
+}
+renderRooms();
+
+/* ================================================================
+   BOOKING
+================================================================ */
+function goBook(key){
+  selectedRoomKey=key;
+  const r=ROOMS[key];
+  document.getElementById('bp-img').src=r.img;
+  document.getElementById('bp-name').textContent=r.name;
+  document.getElementById('bp-price-d').innerHTML=`From <strong style="color:var(--gold);font-size:22px;">₱${r.price.toLocaleString()}</strong> / night`;
+  document.getElementById('bp-feats').innerHTML=r.feats.map(f=>`<span class="bp-rf"><i class="fas fa-check"></i>${f}</span>`).join('');
+  document.getElementById('price-box').style.display='none';
+  const ci=document.getElementById('qb-ci').value;
+  const co=document.getElementById('qb-co').value;
+  if(ci)document.getElementById('b-ci').value=ci;
+  if(co)document.getElementById('b-co').value=co;
+  calcTotal();
+  showPage('booking');
+}
+function qbSearch(){
+  const rm=document.getElementById('qb-room').value;
+  if(rm)goBook(rm);
+  else goBook('deluxe');
+}
+function calcTotal(){
+  const ci=document.getElementById('b-ci').value;
+  const co=document.getElementById('b-co').value;
+  const r=ROOMS[selectedRoomKey];
+  if(!ci||!co||!r){document.getElementById('price-box').style.display='none';return;}
+  const nights=Math.max(1,Math.round((new Date(co)-new Date(ci))/86400000));
+  const sub=r.price*nights;
+  const vat=Math.round(sub*.12);
+  const total=sub+vat;
+  document.getElementById('pb-rate').textContent='₱'+r.price.toLocaleString()+'/night';
+  document.getElementById('pb-nights').textContent=nights+' night'+(nights>1?'s':'');
+  document.getElementById('pb-sub').textContent='₱'+sub.toLocaleString();
+  document.getElementById('pb-vat').textContent='₱'+vat.toLocaleString();
+  document.getElementById('pb-total').textContent='₱'+total.toLocaleString();
+  document.getElementById('price-box').style.display='block';
+  return{nights,sub,vat,total};
+}
+function selPay(el,type){
+  document.querySelectorAll('.pay-opt').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');selectedPayment=type;
+  document.getElementById('card-det').classList.toggle('show',type==='card');
+}
+function submitBooking(){
+  const fn=document.getElementById('b-fn').value.trim();
+  const ln=document.getElementById('b-ln').value.trim();
+  const email=document.getElementById('b-email').value.trim();
+  const phone=document.getElementById('b-phone').value.trim();
+  const ci=document.getElementById('b-ci').value;
+  const co=document.getElementById('b-co').value;
+  if(!fn||!ln||!email||!phone||!ci||!co){showToast('warn','Missing Details','Please fill in all required fields.');return;}
+  const pr=calcTotal();
+  const r=ROOMS[selectedRoomKey];
+  const id='BDH-'+String(bookings.length+1).padStart(3,'0');
+  const pm={'card':'Visa/Mastercard','bpi':'BPI Online','bdo':'BDO Online','gcash':'GCash','transfer':'Bank Transfer','deposit':'50% Deposit'};
+  bookings.push({id,name:fn+' '+ln,email,phone,room:r.name,ci,co,guests:document.getElementById('b-guests').value,total:'₱'+(pr.total).toLocaleString(),payment:pm[selectedPayment]||'Card',status:'Pending',calls:0});
+  showToast('ok','Reservation Submitted! 🎉','Status: Pending Confirmation. We\'ll call you shortly.');
+  ['b-fn','b-ln','b-email','b-phone','b-ci','b-co','b-req'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('price-box').style.display='none';
+  setTimeout(()=>showPage('home'),2200);
+}
+
+/* ================================================================
+   CONTACT
+================================================================ */
+function sendContact(){
+  const n=document.getElementById('c-name').value.trim();
+  const e=document.getElementById('c-email').value.trim();
+  const m=document.getElementById('c-msg').value.trim();
+  if(!n||!e||!m){showToast('warn','Incomplete','Please fill in all fields.');return;}
+  showToast('ok','Message Sent ✉️','We\'ll respond within 24 hours.');
+  document.getElementById('c-name').value='';document.getElementById('c-email').value='';document.getElementById('c-msg').value='';
+}
+
+/* ================================================================
+   STAFF PORTAL
+   <!-- This login system is for prototype/demo only. -->
+================================================================ */
+function portalLogin(){
+  const email=document.getElementById('p-email').value.trim();
+  const pass=document.getElementById('p-pass').value.trim();
+  // Prototype: accept any non-empty credentials
+  if(!email||!pass){showToast('warn','Required','Please enter email and password.');return;}
+  // Set staff name from email
+  const name=email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  document.getElementById('dash-uname').textContent=name;
+  document.getElementById('dash-av').textContent=name.charAt(0).toUpperCase();
+  renderDash();
+  showPage('dash');
+}
+function doLogout(){
+  document.getElementById('p-email').value='';document.getElementById('p-pass').value='';
+  showPage('portal');
+}
+
+/* ================================================================
+   DASHBOARD RENDER
+================================================================ */
+function renderDash(){
+  const pend=bookings.filter(b=>b.status==='Pending');
+  const conf=bookings.filter(b=>b.status==='Confirmed');
+  const canc=bookings.filter(b=>b.status==='Cancelled');
+  // Pending count badge
+  document.getElementById('sb-pending-count').textContent=pend.length;
+  // Stats
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="ds-card"><div class="ds-icon gold-ic"><i class="fas fa-calendar"></i></div><div><div class="ds-val">${bookings.length}</div><div class="ds-lbl">Total Bookings</div></div></div>
+    <div class="ds-card green"><div class="ds-icon green-ic"><i class="fas fa-check-circle"></i></div><div><div class="ds-val">${conf.length}</div><div class="ds-lbl">Confirmed</div></div></div>
+    <div class="ds-card" style="border-bottom-color:#d4820a;"><div class="ds-icon" style="background:rgba(212,130,10,.08);color:#d4820a;"><i class="fas fa-clock"></i></div><div><div class="ds-val">${pend.length}</div><div class="ds-lbl">Pending</div></div></div>
+    <div class="ds-card red"><div class="ds-icon red-ic"><i class="fas fa-times-circle"></i></div><div><div class="ds-val">${canc.length}</div><div class="ds-lbl">Cancelled</div></div></div>`;
+  // Recent table
+  document.getElementById('recent-tbody').innerHTML=bookings.slice(-4).reverse().map(b=>`
+    <tr><td><strong>${b.name}</strong></td><td>${b.room}</td><td>${badge(b.status)}</td>
+    <td><div class="act-wrap">
+      ${b.status==='Pending'?`<button class="act act-ok" onclick="upStatus('${b.id}','Confirmed')">Confirm</button>`:''} 
+      ${b.status!=='Cancelled'?`<button class="act act-no" onclick="upStatus('${b.id}','Cancelled')">Cancel</button>`:''}
+    </div></td></tr>`).join('');
+  // All bookings
+  document.getElementById('all-tbody').innerHTML=bookings.map(b=>`
+    <tr><td><strong>${b.id}</strong></td><td>${b.name}</td><td>${b.room}</td><td>${b.ci}</td><td>${b.co}</td>
+    <td>${b.payment}</td><td><strong>${b.total}</strong></td><td>${badge(b.status)}</td>
+    <td><div class="act-wrap">
+      ${b.status==='Pending'?`<button class="act act-ok" onclick="upStatus('${b.id}','Confirmed')"><i class="fas fa-check"></i></button>`:''}
+      ${b.status!=='Cancelled'?`<button class="act act-no" onclick="upStatus('${b.id}','Cancelled')"><i class="fas fa-times"></i></button>`:''}
+      <button class="act act-view" onclick="openGuestModal('${b.id}')"><i class="fas fa-eye"></i></button>
+    </div></td></tr>`).join('');
+  // New requests (pending)
+  document.getElementById('new-tbody').innerHTML=pend.map(b=>`
+    <tr><td><strong>${b.id}</strong></td><td>${b.name}<br><small style="color:var(--muted)">${b.email}</small></td><td>${b.room}</td>
+    <td>${b.ci}</td><td>${b.co}</td><td>${b.guests}</td><td><strong>${b.total}</strong></td>
+    <td><div class="act-wrap">
+      <button class="act act-ok" onclick="upStatus('${b.id}','Confirmed')"><i class="fas fa-check"></i> Confirm</button>
+      <button class="act act-call" onclick="logCall('${b.id}')"><i class="fas fa-phone"></i> Call</button>
+      <button class="act act-no" onclick="upStatus('${b.id}','Cancelled')"><i class="fas fa-times"></i></button>
+    </div></td></tr>`).join('');
+  // Confirmed
+  document.getElementById('conf-tbody').innerHTML=conf.map(b=>`
+    <tr><td><strong>${b.id}</strong></td><td>${b.name}</td><td>${b.room}</td><td>${b.ci}</td><td>${b.co}</td>
+    <td style="color:var(--green);font-weight:500;">${b.total}</td>
+    <td><button class="act act-view" onclick="openGuestModal('${b.id}')"><i class="fas fa-eye"></i> View</button></td></tr>`).join('');
+  // Pending table
+  document.getElementById('pend-tbody').innerHTML=pend.map(b=>`
+    <tr><td><strong>${b.id}</strong></td><td>${b.name}</td><td>${b.phone}</td><td>${b.room}</td>
+    <td>${b.total}</td>
+    <td><div style="display:flex;align-items:center;gap:6px;">
+      ${[1,2,3].map(n=>`<div style="width:20px;height:20px;border-radius:50%;background:${n<=b.calls?'var(--green)':'rgba(0,0,0,.08)'};display:flex;align-items:center;justify-content:center;font-size:9px;color:${n<=b.calls?'#fff':'var(--muted)'};">${n}</div>`).join('')}
+    </div></td>
+    <td><div class="act-wrap">
+      <button class="act act-call" onclick="logCall('${b.id}')"><i class="fas fa-phone"></i> Log Call ${b.calls+1}</button>
+      <button class="act act-ok" onclick="upStatus('${b.id}','Confirmed')">Confirm</button>
+      <button class="act act-no" onclick="upStatus('${b.id}','Cancelled')">Cancel</button>
+    </div></td></tr>`).join('');
+  // Room availability
+  const roomAv=[
+    {name:'Room 101',type:'Deluxe Garden Room',price:'₱4,800',available:false},
+    {name:'Room 102',type:'Deluxe Garden Room',price:'₱4,800',available:true},
+    {name:'Room 201',type:'Pool Villa Suite',price:'₱9,500',available:true},
+    {name:'Room 205',type:'Pool Villa Suite',price:'₱9,500',available:false},
+    {name:'Room 301',type:'Buddha Signature Suite',price:'₱18,000',available:false},
+    {name:'Room 302',type:'Buddha Signature Suite',price:'₱18,000',available:true},
+    {name:'Room 401',type:'Family Pool Residence',price:'₱12,500',available:true},
+    {name:'Room 402',type:'Family Pool Residence',price:'₱12,500',available:false},
+    {name:'Room 501',type:'Zen Wellness Retreat',price:'₱7,200',available:true},
+    {name:'Room 502',type:'Zen Wellness Retreat',price:'₱7,200',available:false},
+    {name:'Room 503',type:'Zen Wellness Retreat',price:'₱7,200',available:true},
+    {name:'Room 601',type:'Deluxe Garden Room',price:'₱4,800',available:true}
+  ];
+  document.getElementById('avail-grid').innerHTML=roomAv.map(r=>`
+    <div class="av-card ${r.available?'avail':'booked'}">
+      <div class="av-room-name">${r.name}</div>
+      <div class="av-room-type">${r.type}</div>
+      <div class="av-status ${r.available?'a':'b'}"><div class="av-dot ${r.available?'a':'b'}"></div>${r.available?'Available':'Occupied'}</div>
+      <div class="av-price">${r.price}<span style="font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);font-weight:300;"> / night</span></div>
+    </div>`).join('');
+  // Guest directory
+  document.getElementById('guests-tbody').innerHTML=bookings.map(b=>`
+    <tr><td><strong>${b.name}</strong></td><td>${b.email}</td><td>${b.phone}</td>
+    <td>${b.room}</td><td>${b.ci} → ${b.co}</td><td>${badge(b.status)}</td>
+    <td><button class="act act-view" onclick="openGuestModal('${b.id}')"><i class="fas fa-user"></i></button></td></tr>`).join('');
+}
+
+function badge(s){
+  const map={Pending:'sb-pend',Confirmed:'sb-conf',Cancelled:'sb-canc'};
+  const ic={Pending:'fa-clock',Confirmed:'fa-check-circle',Cancelled:'fa-times-circle'};
+  return`<span class="sb ${map[s]}"><i class="fas ${ic[s]}" style="font-size:9px;"></i>${s}</span>`;
+}
+function upStatus(id,status){
+  const b=bookings.find(x=>x.id===id);
+  if(b){b.status=status;renderDash();}
+  showToast('ok','Updated','Booking '+id+' is now '+status+'.');
+}
+function logCall(id){
+  const b=bookings.find(x=>x.id===id);
+  if(!b)return;
+  if(b.calls>=3){showToast('warn','Max Calls Reached','3 call attempts already logged for '+b.name+'.');return;}
+  b.calls++;renderDash();
+  showToast('ok','Call Logged','Attempt '+b.calls+'/3 for '+b.name+'.');
+}
+function switchSection(sec,el){
+  document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  document.querySelectorAll('.dash-sb-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+  const titles={overview:'Overview','new-requests':'New Requests','all-bookings':'All Reservations',confirmed:'Confirmed Bookings',pending:'Pending Confirmation',rooms:'Room Availability',guests:'Guest Directory'};
+  document.getElementById('dash-page-title').textContent=titles[sec]||sec;
+}
+
+/* ================================================================
+   GUEST MODAL
+================================================================ */
+function openGuestModal(id){
+  const b=bookings.find(x=>x.id===id);if(!b)return;
+  const rows=[
+    ['Booking ID',b.id],['Guest Name',b.name],['Email',b.email],['Phone',b.phone],
+    ['Room',b.room],['Check-In',b.ci],['Check-Out',b.co],['Guests',b.guests],
+    ['Total Amount',b.total],['Payment Method',b.payment],
+    ['Status',b.status],['Call Attempts',b.calls+'/3']
+  ];
+  document.getElementById('gm-rows').innerHTML=rows.map(([k,v])=>`<div class="gm-row"><div class="gm-key">${k}</div><div class="gm-val">${v}</div></div>`).join('');
+  document.getElementById('guest-modal').classList.add('open');
+}
+function closeGuestModal(){document.getElementById('guest-modal').classList.remove('open');}
+
+/* ================================================================
+   CHATBOT
+================================================================ */
+const CONTEXT=`You are Buddha Resort's AI concierge. Be warm, elegant, brief.
+RESORT INFO:
+- Location: Palawan, Philippines
+- Check-in: 2:00 PM | Check-out: 12:00 PM noon. Early/late by request.
+- Rooms: Deluxe Garden ₱4,800/night, Pool Villa Suite ₱9,500/night, Signature Suite ₱18,000/night, Family Pool ₱12,500/night, Zen Wellness ₱7,200/night
+- Amenities: 3 pools (infinity+lap+children's), spa, 24hr gym, 2 restaurants+poolside bar, events/wedding venue, meditation garden, free WiFi, airport transfers
+- Pool rules: No running, no diving shallow end, children under 12 supervised, no glass near pool, hours 6AM–10PM
+- Booking: Select room → fill form → pay → Pending status → staff calls within 24hrs to confirm
+- Cancellation: Free 7+ days before. 50% charge 3-6 days. No refund under 48hrs.
+- Payment: Visa/Mastercard, BPI, BDO, GCash, Bank Transfer, 50% deposit option
+- Contact: +63 917 123 4567 | info@buddharesort.com | 24/7
+- No pets. Smoking designated areas only. Parking free.
+Answer ONLY using this resort info. Keep replies concise and elegant.`;
+const chatHist=[];
+let chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chat-window').classList.toggle('open',chatOpen);if(chatOpen)document.getElementById('chat-input').focus();}
+function addMsg(text,role){
+  const wrap=document.getElementById('cw-msgs');
+  const d=document.createElement('div');d.className='msg '+role;
+  d.innerHTML=`<div class="msg-bubble">${text}</div><div class="msg-time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`;
+  wrap.appendChild(d);wrap.scrollTop=wrap.scrollHeight;
+}
+function quickReply(t){document.getElementById('chat-input').value=t;sendChat();}
+async function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();if(!text)return;
+  addMsg(text,'user');inp.value='';
+  chatHist.push({role:'user',content:text});
+  const typ=document.getElementById('cw-typing');typ.style.display='flex';
+  document.getElementById('cw-msgs').scrollTop=99999;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:CONTEXT,messages:chatHist.slice(-10)})});
+    const data=await res.json();typ.style.display='none';
+    const reply=data.content?.[0]?.text||getFallback(text);
+    chatHist.push({role:'assistant',content:reply});addMsg(reply,'bot');
+  }catch{typ.style.display='none';addMsg(getFallback(text),'bot');}
+}
+function getFallback(q){
+  q=q.toLowerCase();
+  if(q.includes('check-in')||q.includes('checkin')||q.includes('arrive'))return'⏰ Check-in: <strong>2:00 PM</strong> | Check-out: <strong>12:00 PM (noon)</strong>. Early/late arrangements available upon request.';
+  if(q.includes('price')||q.includes('cost')||q.includes('rate'))return'🏡 Rooms from <strong>₱4,800/night</strong> (Deluxe Garden) up to <strong>₱18,000/night</strong> (Signature Suite). Click any room card to book directly!';
+  if(q.includes('pool'))return'🏊 3 pools: infinity, lap & children\'s. Hours: <strong>6 AM–10 PM</strong>. No running, no glass, children under 12 must be supervised.';
+  if(q.includes('cancel'))return'📋 Free cancellation <strong>7+ days before</strong> check-in. 50% charge for 3–6 days notice. No refund within 48 hours.';
+  if(q.includes('pay'))return'💳 We accept <strong>Visa/Mastercard, BPI, BDO, GCash, Bank Transfer</strong>, and a 50% deposit option.';
+  if(q.includes('ameniti')||q.includes('facilit'))return'✨ 3 pools, full spa, 24hr gym, 2 restaurants + poolside bar, events venue, and a meditation garden.';
+  if(q.includes('book'))return'📅 Browse rooms → click <strong>View Details & Book</strong> → fill your info → confirm. Staff will call within 24 hours!';
+  return'🌿 For more details, contact us at <strong>+63 917 123 4567</strong> or <strong>info@buddharesort.com</strong> — available 24/7!';
+}
+
+/* ================================================================
+   TOAST
+================================================================ */
+function showToast(type,title,msg){
+  const t=document.getElementById('toast');
+  const ic=t.querySelector('.toast-ic');
+  document.getElementById('t-title').textContent=title;
+  document.getElementById('t-msg').textContent=msg;
+  ic.className='toast-ic fas '+(type==='ok'?'fa-check-circle':'fa-exclamation-circle');
+  ic.style.color=type==='ok'?'var(--green)':'#e74c3c';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4200);
+}
+
+/* ================================================================
+   DATES
+================================================================ */
+const today=new Date().toISOString().split('T')[0];
+document.querySelectorAll('input[type="date"]').forEach(i=>i.min=today);
+</script>
+</body>
+</html>
